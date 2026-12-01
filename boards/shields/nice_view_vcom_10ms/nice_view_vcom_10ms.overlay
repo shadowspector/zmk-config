@@ -1,0 +1,5 @@
+/* Flip nice!view VCOM every 10 ms instead of ZMK's 33 ms default
+   (zmk#3294), which flickered visibly on this panel. */
+&nice_view {
+    serial-vcom-interval = <10>;
+};

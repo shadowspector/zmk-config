@@ -1,6 +1,6 @@
 manifest:
   defaults:
-    revision: ab46f48dde8aa70e44a2fc2d2a1b81ae703d4981
+    revision: 4de313367288aad5aeaa1243890e40dc813f7008
   remotes:
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
