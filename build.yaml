@@ -19,12 +19,12 @@
 #
 ---
 include:
-  - board: nice_nano
+  - board: nice_nano//zmk
     shield: lotus58_left nice_view_adapter nice_view
 #   snippet: studio-rpc-usb-uart
 #   snippet: zmk-usb-logging
 #   cmake-args: -DCONFIG_ZMK_STUDIO=y
-  - board: nice_nano
+  - board: nice_nano//zmk
     shield: lotus58_right
-  - board: nice_nano
+  - board: nice_nano//zmk
     shield: settings_reset
