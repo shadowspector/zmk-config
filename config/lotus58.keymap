@@ -332,7 +332,7 @@
                 &trans  &kp C_AC_REFRESH  &kp LC(PAGE_UP)  &kp LC(PAGE_DOWN)  &trans       &trans                         &kp PAGE_UP  &kp HOME      &kp UP    &kp END    &trans          &trans
                 &trans  &kp LEFT_ALT      &kp LCTRL        &kp LEFT_SHIFT     &trans       &trans         &trans  &trans  &kp PG_DN    &kp LEFT      &kp DOWN  &kp RIGHT  &trans          &trans
                 &trans  &kp LEFT_GUI      &kp PAGE_UP      &kp PAGE_DOWN      &trans       &trans         &trans  &trans  &kp LC(Z)    &select_word  &trans    &kp K_APP  &kp C_AC_PROPS  &kp C_AC_DESKTOP_SHOW_ALL_APPLICATIONS
-                                           &trans             &kp LG(TAB)  &kp C_AC_BACK  &trans  &trans  &trans       &llck 2       &trans
+                                           &trans             &kp LG(TAB)  &kp C_AC_BACK  &trans  &trans  &trans       &llck 1       &trans
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &inc_dec_kp C_NEXT C_PREV>;
