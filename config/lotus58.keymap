@@ -213,8 +213,10 @@
 
         // Cyclotab-style Alt+Tab swapper (needs zmk-tri-state module).
         // First tap holds Alt and taps Tab; more taps keep cycling.
-        // Alt is released when you let go of the Nav layer key (D),
-        // press any other key, or after 1 s of no swapper taps.
+        // Alt is released when you let go of the Nav layer key (D)
+        // or press any other key. No timeout: zmk-tri-state's timer is
+        // not restarted on repeat taps (k_work_schedule), so it ended
+        // the switch ~1 s after the first tap.
         // Shift+Tab (pos 53), Esc to cancel (pos 54) and the arrows
         // (20 33 34 35) don't end it.
         swapper: swapper {
@@ -222,7 +224,6 @@
             #binding-cells = <0>;
             bindings = <&kt LALT>, <&kp TAB>, <&kt LALT>;
             ignored-key-positions = <53 54 20 33 34 35>;
-            timeout-ms = <1000>;
         };
 
         llck: layer_lock {
