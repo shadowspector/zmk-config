@@ -18,5 +18,8 @@ manifest:
     - name: zmk-tri-state
       remote: urob
       revision: c08969627245adeddbcdb6dfc1a4c167c04160e2 # main as of 2026-09-10
+    - name: zmk-auto-layer
+      remote: urob
+      revision: b50d514219c5ad61198f9a8be137c59d0674b11c # main as of 2026-09-09
   self:
     path: config
