@@ -19,6 +19,15 @@
 #define SW_LINE 2       // select line, press again to extend down
 #define SW_LINE_UP 3    // select line backward, press again to extend up
 
+// Orbital Mouse actions (custom behavior in src/behaviors/behavior_orbital_mouse.c)
+#define OM_FWD 0       // move forward along the heading
+#define OM_BACK 1      // move backward
+#define OM_STEER_L 2   // turn heading left (counter-clockwise)
+#define OM_STEER_R 3   // turn heading right (clockwise)
+#define OM_FAST 4      // hold: faster
+#define OM_SLOW 5      // hold: slower
+#define OM_STRAIGHT 6  // hold: fwd/back/steer become up/down/left/right
+
 /*
 // Encoders
 
@@ -35,6 +44,12 @@
     sentence_case {
         compatible = "zmk,sentence-case";
         ignored-layers = <6>;
+    };
+
+    // Sends Orbital Mouse movement to the computer as mouse movement.
+    om_input_listener {
+        compatible = "zmk,input-listener";
+        device = <&om>;
     };
 
     combos {
@@ -284,6 +299,11 @@
             compatible = "zmk,behavior-select-word";
             #binding-cells = <1>;
         };
+
+        om: orbital_mouse {
+            compatible = "zmk,behavior-orbital-mouse";
+            #binding-cells = <1>;
+        };
     };
 
     macros {
@@ -381,10 +401,10 @@
             display-name = "Extras Layer";
             bindings = <
                 &trans  &bt BT_SEL 0  &bt BT_SEL 1    &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4                     &out OUT_TOG    &out OUT_USB    &out OUT_BLE    &studio_unlock   &sys_reset  &bootloader
-                &trans  &trans        &msc SCRL_LEFT  &trans        &trans        &msc SCRL_RIGHT                  &msc SCRL_UP    &mkp LCLK       &mmv MOVE_UP    &mkp RCLK        &trans      &trans
-                &trans  &kp LALT      &kp LCTRL       &kp LSHFT     &selw SW_LINE  &kp LC(Z)        &trans  &trans  &msc SCRL_DOWN  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &trans      &trans
+                &trans  &trans        &msc SCRL_LEFT  &trans        &trans        &msc SCRL_RIGHT                  &msc SCRL_UP    &mkp LCLK       &om OM_FWD      &mkp RCLK        &om OM_FAST  &trans
+                &trans  &kp LALT      &kp LCTRL       &kp LSHFT     &selw SW_LINE  &kp LC(Z)        &trans  &trans  &msc SCRL_DOWN  &om OM_STEER_L  &om OM_BACK     &om OM_STEER_R   &om OM_SLOW  &trans
                 &trans  &kp LGUI      &kp LC(V)       &kp LC(A)     &kp LC(C)     &kp LC(X)        &trans  &trans  &kp LC(Z)       &selw SW_WORD_BACK  &selw SW_WORD  &selw SW_LINE_UP  &trans      &bt BT_CLR_ALL
-                                      &trans        &trans        &kp K_BACK       &trans  &trans  &trans          &llck 3         &trans
+                                      &trans        &trans        &kp K_BACK       &om OM_STRAIGHT  &trans  &mkp LCLK       &llck 3         &trans
             >;
 
             sensor-bindings =

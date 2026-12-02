@@ -9,3 +9,9 @@ DT_COMPAT_ZMK_SENTENCE_CASE := zmk,sentence-case
 config ZMK_SENTENCE_CASE
     bool
     default $(dt_compat_enabled,$(DT_COMPAT_ZMK_SENTENCE_CASE))
+
+DT_COMPAT_ZMK_BEHAVIOR_ORBITAL_MOUSE := zmk,behavior-orbital-mouse
+
+config ZMK_BEHAVIOR_ORBITAL_MOUSE
+    bool
+    default $(dt_compat_enabled,$(DT_COMPAT_ZMK_BEHAVIOR_ORBITAL_MOUSE))
