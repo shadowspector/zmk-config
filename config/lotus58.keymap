@@ -29,6 +29,13 @@
 */
 
 / {
+    // Sentence Case: capitalize the first letter after ". " "? " or "! "
+    // (custom feature in src/sentence_case.c). Off on the Games layer (6).
+    sentence_case {
+        compatible = "zmk,sentence-case";
+        ignored-layers = <6>;
+    };
+
     combos {
         compatible = "zmk,combos";
 
