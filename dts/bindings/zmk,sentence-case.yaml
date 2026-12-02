@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: Apache-2.0
+
+description: |
+  Sentence Case, a port of Pascal Getreuer's QMK module. Capitalizes the
+  first letter after a sentence ends. Add one node to enable it.
+
+compatible: "zmk,sentence-case"
+
+properties:
+  timeout-ms:
+    type: int
+    default: 2000
+    description: Forget the sentence state after this long without typing. 0 disables.
+  ignored-layers:
+    type: array
+    default: []
+    description: Layers on which Sentence Case does nothing (e.g. a games layer).
