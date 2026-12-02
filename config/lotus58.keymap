@@ -236,7 +236,7 @@
         swapper: swapper {
             compatible = "zmk,behavior-tri-state";
             #binding-cells = <0>;
-            bindings = <&kt LALT>, <&kp TAB>, <&kt LALT>;
+            bindings = <&kt LALT>, <&swapper_tab>, <&kt LALT>;
             ignored-key-positions = <53 54 20 33 34 35>;
         };
 
@@ -287,6 +287,19 @@
     };
 
     macros {
+        // Tab for the swapper, sent ~50 ms after Alt goes down. Without the
+        // gap, Alt and Tab arrive together and TeamViewer treats them as
+        // separate Alt and Tab presses on the first tap.
+        swapper_tab: swapper_tab {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            bindings
+                = <&macro_tap_time 50>, <&macro_tap &none>
+                , <&macro_tap_time 30>, <&macro_tap &kp TAB>
+                ;
+        };
+
         cbe_lower: cbe_lower {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
