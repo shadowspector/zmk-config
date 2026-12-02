@@ -1,0 +1,4 @@
+# Custom behaviors for this config. Behaviors run on the central (left) half only.
+if ((NOT CONFIG_ZMK_SPLIT) OR CONFIG_ZMK_SPLIT_ROLE_CENTRAL)
+  target_sources_ifdef(CONFIG_ZMK_BEHAVIOR_SELECT_WORD app PRIVATE src/behaviors/behavior_select_word.c)
+endif()

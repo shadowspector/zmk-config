@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: Apache-2.0
+
+description: |
+  Select Word, a port of Pascal Getreuer's QMK module.
+  Param: 0 = word forward, 1 = word backward, 2 = line, 3 = line upward.
+
+compatible: "zmk,behavior-select-word"
+
+include: one_param.yaml
+
+properties:
+  tap-ms:
+    type: int
+    default: 10
+    description: How long each key is held, and the gap after it, in ms.
+  timeout-ms:
+    type: int
+    default: 5000
+    description: Idle time after which the next press starts a new selection. 0 disables.
