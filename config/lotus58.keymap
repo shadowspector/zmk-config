@@ -7,6 +7,7 @@
  */
 
 #include <behaviors.dtsi>
+#include <behaviors/num_word.dtsi>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/outputs.h>
@@ -396,7 +397,7 @@
                 &trans  &kp SLASH  &kp N7        &kp NUMBER_8  &kp NUMBER_9  &kp ASTRK                    &trans  &trans   &trans     &trans            &trans         &trans
                 &trans  &kp MINUS  &kp NUMBER_4  &kp NUMBER_5  &kp NUMBER_6  &kp PLUS     &trans  &trans  &trans  &trans   &kp LS(E)  &kp LEFT_CONTROL  &kp RIGHT_ALT  &trans
                 &trans  &kp LS(X)  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp PERCENT  &trans  &trans  &trans  &trans   &kp COMMA  &kp PERIOD        &kp RIGHT_GUI  &trans
-                                                &trans        &trans        &kp N0       &trans  &trans  &trans  &llck 5  &trans
+                                                &trans        &trans        &kp N0       &trans  &trans  &num_word 5  &llck 5  &trans
             >;
 
             label = "Numpad Layer";
@@ -427,4 +428,12 @@
         };
     };
 
+};
+
+// Num-word (urob's zmk-auto-layer): numpad stays on while typing numbers,
+// then turns itself off on any other key. Default list plus the E and X
+// keys from the Numpad layer (for 1E5, 2X4). Digits (and % = Shift+5)
+// always continue via ignore-numbers.
+&num_word {
+    continue-list = <BACKSPACE DELETE DOT COMMA PLUS MINUS STAR FSLH EQUAL LS(E) LS(X)>;
 };
