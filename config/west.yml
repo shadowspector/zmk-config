@@ -15,5 +15,8 @@ manifest:
     - name: zmk-adaptive-key
       remote: urob
       revision: e987227d625e8863343baf16bd11ff90310482a5 # main as of 2026-09-09
+    - name: zmk-tri-state
+      remote: urob
+      revision: c08969627245adeddbcdb6dfc1a4c167c04160e2 # main as of 2026-09-10
   self:
     path: config
