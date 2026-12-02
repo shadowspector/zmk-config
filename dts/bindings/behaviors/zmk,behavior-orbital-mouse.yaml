@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: Apache-2.0
+
+description: |
+  Orbital Mouse, a port of Pascal Getreuer's QMK module.
+  Param: 0 forward, 1 back, 2 steer left, 3 steer right, 4 fast, 5 slow,
+  6 straight (hold: forward/back/steer become up/down/left/right).
+  Pair with a "zmk,input-listener" node whose device is this behavior.
+
+compatible: "zmk,behavior-orbital-mouse"
+
+include: one_param.yaml
+
+properties:
+  speed-curve:
+    type: uint8-array
+    default: [24, 24, 24, 32, 58, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66, 66]
+    description: |
+      Pointer speed over time while moving, 16 steps of 16 frames (~0.26 s)
+      each. getreuer's default curve.
