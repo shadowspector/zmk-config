@@ -307,6 +307,18 @@
     };
 
     macros {
+        // Search the selected text in a new browser tab (getreuer's SRCHSEL):
+        // copy, new tab, wait for it to open, paste, Enter.
+        search_sel: search_sel {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings
+                = <&kp LC(C) &kp LC(T)>
+                , <&macro_wait_time 200>
+                , <&kp LC(V) &kp RET>
+                ;
+        };
+
         // Tab for the swapper, sent ~50 ms after Alt goes down. Without the
         // gap, Alt and Tab arrive together and TeamViewer treats them as
         // separate Alt and Tab presses on the first tap.
@@ -373,9 +385,9 @@
 
             bindings = <
                 &trans  &trans            &trans           &trans             &trans       &trans                         &trans       &trans        &trans    &trans     &trans          &trans
-                &trans  &kp C_AC_REFRESH  &kp LC(PAGE_UP)  &kp LC(PAGE_DOWN)  &trans       &trans                         &kp PAGE_UP  &kp HOME      &kp UP    &kp END    &trans          &trans
-                &trans  &kp LEFT_ALT      &kp LCTRL        &kp LEFT_SHIFT     &trans       &trans         &trans  &trans  &kp PG_DN    &kp LEFT      &kp DOWN  &kp RIGHT  &trans          &trans
-                &trans  &kp LEFT_GUI      &kp PAGE_UP      &kp PAGE_DOWN      &trans       &trans         &trans  &trans  &kp LC(Z)    &selw SW_WORD_BACK  &selw SW_WORD  &kp K_APP  &kp C_AC_PROPS  &kp C_AC_DESKTOP_SHOW_ALL_APPLICATIONS
+                &trans  &kp C_AC_REFRESH  &kp LC(V)        &kp LC(C)          &kp LC(PAGE_UP)  &kp LC(PAGE_DOWN)          &kp PAGE_UP  &kp HOME      &kp UP    &kp END    &search_sel     &trans
+                &trans  &kp LEFT_ALT      &kp LCTRL        &kp LEFT_SHIFT     &trans       &kp LC(X)      &trans  &trans  &kp PG_DN    &kp LEFT      &kp DOWN  &kp RIGHT  &kp DEL         &trans
+                &trans  &kp LEFT_GUI      &kp PAGE_UP      &kp PAGE_DOWN      &trans       &trans         &trans  &trans  &kp LC(Z)    &selw SW_WORD_BACK  &selw SW_WORD  &kp LC(A)  &kp C_AC_PROPS  &kp C_AC_DESKTOP_SHOW_ALL_APPLICATIONS
                                            &trans             &kp LS(TAB)  &kp ESC      &swapper  &trans  &trans  &llck 1       &trans
             >;
 
@@ -401,8 +413,8 @@
             display-name = "Extras Layer";
             bindings = <
                 &trans  &bt BT_SEL 0  &bt BT_SEL 1    &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4                     &out OUT_TOG    &out OUT_USB    &out OUT_BLE    &studio_unlock   &sys_reset  &bootloader
-                &trans  &trans        &msc SCRL_LEFT  &trans        &trans        &msc SCRL_RIGHT                  &msc SCRL_UP    &mkp LCLK       &om OM_FWD      &mkp RCLK        &om OM_FAST  &trans
-                &trans  &kp LALT      &kp LCTRL       &kp LSHFT     &selw SW_LINE  &kp LC(Z)        &trans  &trans  &msc SCRL_DOWN  &om OM_STEER_L  &om OM_BACK     &om OM_STEER_R   &om OM_SLOW  &trans
+                &om OM_FAST  &kp C_AC_REFRESH  &msc SCRL_LEFT  &kp BSPC  &kp SPACE  &msc SCRL_RIGHT          &msc SCRL_UP    &mkp LCLK       &om OM_FWD      &mkp RCLK        &om OM_FAST  &trans
+                &om OM_SLOW  &kp LALT      &kp LCTRL       &kp LSHFT     &mkp LCLK     &mkp RCLK        &trans  &trans  &msc SCRL_DOWN  &om OM_STEER_L  &om OM_BACK     &om OM_STEER_R   &om OM_SLOW  &trans
                 &trans  &kp LGUI      &kp LC(V)       &kp LC(A)     &kp LC(C)     &kp LC(X)        &trans  &trans  &kp LC(Z)       &selw SW_WORD_BACK  &selw SW_WORD  &selw SW_LINE_UP  &trans      &bt BT_CLR_ALL
                                       &trans        &trans        &kp K_BACK       &om OM_STRAIGHT  &trans  &mkp LCLK       &llck 3         &trans
             >;
