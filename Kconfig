@@ -15,3 +15,9 @@ DT_COMPAT_ZMK_BEHAVIOR_ORBITAL_MOUSE := zmk,behavior-orbital-mouse
 config ZMK_BEHAVIOR_ORBITAL_MOUSE
     bool
     default $(dt_compat_enabled,$(DT_COMPAT_ZMK_BEHAVIOR_ORBITAL_MOUSE))
+
+DT_COMPAT_ZMK_BEHAVIOR_AFTER_KEY_MORPH := zmk,behavior-after-key-morph
+
+config ZMK_BEHAVIOR_AFTER_KEY_MORPH
+    bool
+    default $(dt_compat_enabled,$(DT_COMPAT_ZMK_BEHAVIOR_AFTER_KEY_MORPH))

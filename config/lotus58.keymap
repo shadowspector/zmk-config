@@ -97,6 +97,13 @@
                 bindings = <&kp Y>;
             };
 
+            // Shift+I, Magic -> ' (for I'm, I'll). Listed before "ion" so it wins.
+            i_apos {
+                trigger-keys = <LS(I)>;
+                strict-modifiers;
+                bindings = <&kp SQT>;
+            };
+
             ion {
                 trigger-keys = <I>;
                 bindings = <&kp O &kp N>;
@@ -158,9 +165,36 @@
             };
 
             the {
-                trigger-keys = <SPACE>;
+                trigger-keys = <SPACE RET TAB>;
                 bindings = <&kp T &kp H &kp E>;
             };
+        };
+
+        // Magic, then Repeat (getreuer): adds N after a Magic letter, or S after
+        // Magic's ...MENT / ...ION. E.g. A* @ -> AON, spc* @ -> THEN, M* @ -> MENTS.
+        magic_rep: magic_rep {
+            compatible = "zmk,behavior-adaptive-key";
+            #binding-cells = <0>;
+            bindings = <&kp N>;
+
+            ment_s {
+                trigger-keys = <T>;
+                bindings = <&kp S>;
+            };
+
+            ion_s {
+                trigger-keys = <N>;
+                bindings = <&kp S>;
+            };
+        };
+
+        // Repeat key: right after Magic (pos 19) acts as magic_rep, otherwise
+        // as the normal repeat/shift key. (Custom behavior in src/behaviors.)
+        repeat_or_magic: repeat_or_magic {
+            compatible = "zmk,behavior-after-key-morph";
+            #binding-cells = <0>;
+            bindings = <&magic_rep>, <&repeat_shift>;
+            trigger-positions = <19>;
         };
 
         repeat_shift: repeat_shift {
@@ -371,7 +405,7 @@
                 &kp TAB       &kp V         &kp M      &kp L         &kp C         &kp P                             &kp B           &magic        &kp U              &kp O                &kp Q                   &shift_fwsl_bksl
                 &bckspc_del   &hml LALT S   &hmll 2 T  &hml LSHFT R  &hmll 1 D     &kp Y     &trans     &kp C_MUTE   &kp F           &hmlr 5 N     &hmr RSHFT E       &hmlr 2 A            &hmr RIGHT_ALT I        &kp MINUS
                 &hmll 3 SEMI  &hml LGUI X   &kp K      &kp J         &hml LCTRL G  &kp W     &sl 7      &llck 6      &kp Z           &hmr RCTRL H  &shift_comma_excl  &shift_dot_question  &hmr RGUI SINGLE_QUOTE  &kp RET
-                                       &kp LGUI      &kp LEFT_ALT  &kp ESC   &kp SPACE  &repeat_shift  &kp UNDERSCORE  &trans        &kp LEFT_GUI
+                                       &kp LGUI      &kp LEFT_ALT  &kp ESC   &kp SPACE  &repeat_or_magic  &kp UNDERSCORE  &trans        &kp LEFT_GUI
             >;
 
             sensor-bindings =

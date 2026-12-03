@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: Apache-2.0
+
+description: |
+  Invokes the first binding if the previous key press was at one of
+  trigger-positions, otherwise the second binding.
+
+compatible: "zmk,behavior-after-key-morph"
+
+include: zero_param.yaml
+
+properties:
+  bindings:
+    type: phandle-array
+    required: true
+  trigger-positions:
+    type: array
+    required: true
