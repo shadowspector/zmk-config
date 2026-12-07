@@ -1,0 +1,11 @@
+description: One key that switches between two Bluetooth profiles
+
+compatible: "zmk,behavior-bt-flip"
+
+include: zero_param.yaml
+
+properties:
+  profiles:
+    type: array
+    default: [0, 1]
+    description: The two zero-based profile numbers to flip between

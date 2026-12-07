@@ -21,3 +21,9 @@ DT_COMPAT_ZMK_BEHAVIOR_AFTER_KEY_MORPH := zmk,behavior-after-key-morph
 config ZMK_BEHAVIOR_AFTER_KEY_MORPH
     bool
     default $(dt_compat_enabled,$(DT_COMPAT_ZMK_BEHAVIOR_AFTER_KEY_MORPH))
+
+DT_COMPAT_ZMK_BEHAVIOR_BT_FLIP := zmk,behavior-bt-flip
+
+config ZMK_BEHAVIOR_BT_FLIP
+    bool
+    default $(dt_compat_enabled,$(DT_COMPAT_ZMK_BEHAVIOR_BT_FLIP))
