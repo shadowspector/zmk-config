@@ -6,20 +6,22 @@
 
  */
 
-#include <behaviors.dtsi>
 #include <behaviors/num_word.dtsi>
+#include <behaviors.dtsi>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/outputs.h>
 #include <dt-bindings/zmk/pointing.h>
 
 // Select Word actions (custom behavior in src/behaviors/behavior_select_word.c)
+
 #define SW_WORD 0       // select word forward, press again to extend
 #define SW_WORD_BACK 1  // select word backward, press again to extend
 #define SW_LINE 2       // select line, press again to extend down
 #define SW_LINE_UP 3    // select line backward, press again to extend up
 
 // Orbital Mouse actions (custom behavior in src/behaviors/behavior_orbital_mouse.c)
+
 #define OM_FWD 0       // move forward along the heading
 #define OM_BACK 1      // move backward
 #define OM_STEER_L 2   // turn heading left (counter-clockwise)
@@ -41,12 +43,14 @@
 / {
     // Sentence Case: capitalize the first letter after ". " "? " or "! "
     // (custom feature in src/sentence_case.c). Off on the Games layer (6).
+
     sentence_case {
         compatible = "zmk,sentence-case";
         ignored-layers = <6>;
     };
 
     // Sends Orbital Mouse movement to the computer as mouse movement.
+
     om_input_listener {
         compatible = "zmk,input-listener";
         device = <&om>;
@@ -58,11 +62,13 @@
         funcy {
             bindings = <&sl 4>;
             key-positions = <28 29>;
+            layers = <0 6>;
         };
 
         caps_word {
             bindings = <&caps_word>;
             key-positions = <41 48>;
+            layers = <0>;
         };
     };
 
@@ -98,6 +104,7 @@
             };
 
             // Shift+I, Magic -> ' (for I'm, I'll). Listed before "ion" so it wins.
+
             i_apos {
                 trigger-keys = <LS(I)>;
                 strict-modifiers;
@@ -172,6 +179,7 @@
 
         // Magic, then Repeat (getreuer): adds N after a Magic letter, or S after
         // Magic's ...MENT / ...ION. E.g. A* @ -> AON, spc* @ -> THEN, M* @ -> MENTS.
+
         magic_rep: magic_rep {
             compatible = "zmk,behavior-adaptive-key";
             #binding-cells = <0>;
@@ -190,10 +198,12 @@
 
         // Repeat key: right after Magic (pos 19) acts as magic_rep, otherwise
         // as the normal repeat/shift key. (Custom behavior in src/behaviors.)
+
         repeat_or_magic: repeat_or_magic {
             compatible = "zmk,behavior-after-key-morph";
             #binding-cells = <0>;
             bindings = <&magic_rep>, <&repeat_shift>;
+
             trigger-positions = <19>;
         };
 
@@ -209,7 +219,6 @@
             };
         };
 
-      
         bckspc_del: bckspc_del {
             compatible = "zmk,behavior-mod-morph";
             bindings = <&kp BACKSPACE>, <&kp DEL>;
@@ -282,10 +291,12 @@
         // the switch ~1 s after the first tap.
         // Shift+Tab (pos 53), Esc to cancel (pos 54) and the arrows
         // (20 33 34 35) don't end it.
+
         swapper: swapper {
             compatible = "zmk,behavior-tri-state";
             #binding-cells = <0>;
             bindings = <&kt LALT>, <&swapper_tab>, <&kt LALT>;
+
             ignored-key-positions = <53 54 20 33 34 35>;
         };
 
@@ -343,27 +354,31 @@
     macros {
         // Search the selected text in a new browser tab (getreuer's SRCHSEL):
         // copy, new tab, wait for it to open, paste, Enter.
+
         search_sel: search_sel {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings
-                = <&kp LC(C) &kp LC(T)>
-                , <&macro_wait_time 200>
-                , <&kp LC(V) &kp RET>
-                ;
+            bindings =
+                <&kp LC(C) &kp LC(T)>,
+                <&macro_wait_time 200>,
+                <&kp LC(V) &kp RET>;
         };
 
         // Tab for the swapper, sent ~50 ms after Alt goes down. Without the
         // gap, Alt and Tab arrive together and TeamViewer treats them as
         // separate Alt and Tab presses on the first tap.
+
         swapper_tab: swapper_tab {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             wait-ms = <0>;
-            bindings
-                = <&macro_tap_time 50>, <&macro_tap &none>
-                , <&macro_tap_time 30>, <&macro_tap &kp TAB>
-                ;
+            bindings =
+                <&macro_tap_time 50>,
+                <&macro_tap>,
+                <&none>,
+                <&macro_tap_time 30>,
+                <&macro_tap>,
+                <&kp TAB>;
         };
 
         cbe_lower: cbe_lower {
@@ -393,6 +408,27 @@
             bindings = <&kp C &kp B &kp E &kp LS(V) &kp N1 &kp D &kp E &kp O>;
             label = "CBE_CK";
         };
+
+        cbe_root: cbe_root {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp R &kp O &kp O &kp T>;
+            label = "CBE_ROOT";
+        };
+
+        cbeadmin: cbe_cbeadmin {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp C &kp B &kp E &kp A &kp D &kp M &kp I &kp N>;
+            label = "CBE_CBEADMIN";
+        };
+
+        admin: admin {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp A &kp D &kp M &kp I &kp N>;
+            label = "ADMIN";
+        };
     };
 
     keymap {
@@ -401,11 +437,11 @@
         base_layer {
             display-name = "Base Layer";
             bindings = <
-                &kp GRAVE     &selw SW_LINE  &kp LC(V)  &kp LC(A)     &kp LC(C)     &mkp MB1                          &kp N6          &kp N7        &kp N8             &kp N9               &kp N0                  &kp EQUAL
-                &kp TAB       &kp V         &kp M      &kp L         &kp C         &kp P                             &kp B           &magic        &kp U              &kp O                &kp Q                   &shift_fwsl_bksl
-                &bckspc_del   &hml LALT S   &hmll 2 T  &hml LSHFT R  &hmll 1 D     &kp Y     &trans     &kp C_MUTE   &kp F           &hmlr 5 N     &hmr RSHFT E       &hmlr 2 A            &hmr RIGHT_ALT I        &kp MINUS
-                &hmll 3 SEMI  &hml LGUI X   &kp K      &kp J         &hml LCTRL G  &kp W     &sl 7      &llck 6      &kp Z           &hmr RCTRL H  &shift_comma_excl  &shift_dot_question  &hmr RGUI SINGLE_QUOTE  &kp RET
-                                       &kp LGUI      &kp LEFT_ALT  &kp ESC   &kp SPACE  &repeat_or_magic  &kp UNDERSCORE  &trans        &kp LEFT_GUI
+&kp GRAVE     &selw SW_LINE  &kp LC(V)  &kp LC(A)     &kp LC(C)     &mkp MB1                               &kp N6          &kp N7        &kp N8             &kp N9               &kp N0                  &kp EQUAL
+&kp TAB       &kp V          &kp M      &kp L         &kp C         &kp P                                  &kp B           &magic        &kp U              &kp O                &kp Q                   &shift_fwsl_bksl
+&bckspc_del   &hml LALT S    &hmll 2 T  &hml LSHFT R  &hmll 1 D     &kp Y     &trans     &kp C_MUTE        &kp F           &hmlr 5 N     &hmr RSHFT E       &hmlr 2 A            &hmr RIGHT_ALT I        &kp MINUS
+&hmll 3 SEMI  &hml LGUI X    &kp K      &kp J         &hml LCTRL G  &kp W     &trans     &llck 6           &kp Z           &hmr RCTRL H  &shift_comma_excl  &shift_dot_question  &hmr RGUI SINGLE_QUOTE  &kp RET
+                                        &kp LGUI      &kp LEFT_ALT  &kp ESC   &kp SPACE  &repeat_or_magic  &kp UNDERSCORE  &trans        &kp LEFT_GUI
             >;
 
             sensor-bindings =
@@ -415,14 +451,12 @@
 
         nav_layer {
             display-name = "Nav Layer";
-
-
             bindings = <
-                &trans  &trans            &trans           &trans             &trans       &trans                         &trans       &trans        &trans    &trans     &trans          &trans
-                &trans  &kp C_AC_REFRESH  &kp LC(V)        &kp LC(C)          &kp LC(PAGE_UP)  &kp LC(PAGE_DOWN)          &kp PAGE_UP  &kp HOME      &kp UP    &kp END    &search_sel     &trans
-                &trans  &kp LEFT_ALT      &kp LCTRL        &kp LEFT_SHIFT     &trans       &kp LC(X)      &trans  &trans  &kp PG_DN    &kp LEFT      &kp DOWN  &kp RIGHT  &kp DEL         &trans
-                &trans  &kp LEFT_GUI      &kp PAGE_UP      &kp PAGE_DOWN      &trans       &trans         &trans  &trans  &kp LC(Z)    &selw SW_WORD_BACK  &selw SW_WORD  &kp LC(A)  &kp C_AC_PROPS  &kp C_AC_DESKTOP_SHOW_ALL_APPLICATIONS
-                                           &trans             &kp LS(TAB)  &kp ESC      &swapper  &trans  &trans  &llck 1       &trans
+&trans  &trans            &trans       &trans          &trans           &trans                               &trans       &trans              &trans         &trans     &trans          &trans
+&trans  &kp C_AC_REFRESH  &kp LC(V)    &kp LC(C)       &kp LC(PAGE_UP)  &kp LC(PAGE_DOWN)                    &kp PAGE_UP  &kp HOME            &kp UP         &kp END    &search_sel     &trans
+&trans  &kp LEFT_ALT      &kp LCTRL    &kp LEFT_SHIFT  &trans           &kp LC(X)          &trans    &trans  &kp PG_DN    &kp LEFT            &kp DOWN       &kp RIGHT  &kp DEL         &trans
+&trans  &kp LEFT_GUI      &kp PAGE_UP  &kp PAGE_DOWN   &trans           &trans             &trans    &trans  &kp LC(Z)    &selw SW_WORD_BACK  &selw SW_WORD  &kp LC(A)  &kp C_AC_PROPS  &kp C_AC_DESKTOP_SHOW_ALL_APPLICATIONS
+                                       &trans          &kp ESC          &kp LS(TAB)        &swapper  &trans  &llck 1      &trans              &trans
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &inc_dec_kp C_NEXT C_PREV>;
@@ -430,13 +464,11 @@
 
         symbol_layer {
             display-name = "Symbol Layer";
-
-
             bindings = <
-                &trans  &trans           &trans         &trans            &trans             &trans                         &trans     &trans                &trans                 &trans      &trans             &trans
-                &trans  &kp GRAVE        &kp LESS_THAN  &kp GREATER_THAN  &kp MINUS          &kp PIPE                       &kp CARET  &kp LEFT_BRACE        &kp RIGHT_BRACE        &kp DOLLAR  &kp UNDERSCORE     &trans
-                &trans  &kp EXCLAMATION  &kp ASTERISK   &kp SLASH         &kp EQUAL          &kp AMPERSAND  &trans  &trans  &kp POUND  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp SEMI    &kp DOUBLE_QUOTES  &trans
-                &trans  &kp TILDE        &kp PLUS       &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp PERCENT    &trans  &trans  &kp AT     &kp COLON             &kp COMMA              &kp PERIOD  &kp SINGLE_QUOTE   &trans
+&trans  &trans           &trans         &trans            &trans             &trans                         &trans     &trans                &trans                 &trans      &trans             &trans
+&trans  &kp GRAVE        &kp LESS_THAN  &kp GREATER_THAN  &kp MINUS          &kp PIPE                       &kp CARET  &kp LEFT_BRACE        &kp RIGHT_BRACE        &kp DOLLAR  &kp UNDERSCORE     &trans
+&trans  &kp EXCLAMATION  &kp ASTERISK   &kp SLASH         &kp EQUAL          &kp AMPERSAND  &trans  &trans  &kp POUND  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp SEMI    &kp DOUBLE_QUOTES  &trans
+&trans  &kp TILDE        &kp PLUS       &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp PERCENT    &trans  &trans  &kp AT     &kp COLON             &kp COMMA              &kp PERIOD  &kp SINGLE_QUOTE   &trans
                                         &trans            &trans             &trans         &trans  &trans  &trans     &trans                &trans
             >;
 
@@ -446,11 +478,11 @@
         extras_layer {
             display-name = "Extras Layer";
             bindings = <
-                &trans  &bt BT_SEL 0  &bt BT_SEL 1    &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4                     &out OUT_TOG    &out OUT_USB    &out OUT_BLE    &studio_unlock   &sys_reset  &bootloader
-                &om OM_FAST  &kp C_AC_REFRESH  &msc SCRL_LEFT  &kp BSPC  &kp SPACE  &msc SCRL_RIGHT          &msc SCRL_UP    &mkp LCLK       &om OM_FWD      &mkp RCLK        &om OM_FAST  &trans
-                &om OM_SLOW  &kp LALT      &kp LCTRL       &kp LSHFT     &mkp LCLK     &mkp RCLK        &trans  &trans  &msc SCRL_DOWN  &om OM_STEER_L  &om OM_BACK     &om OM_STEER_R   &om OM_SLOW  &trans
-                &trans  &kp LGUI      &kp LC(V)       &kp LC(A)     &kp LC(C)     &kp LC(X)        &trans  &trans  &kp LC(Z)       &selw SW_WORD_BACK  &selw SW_WORD  &selw SW_LINE_UP  &trans      &bt BT_CLR_ALL
-                                      &trans        &trans        &kp K_BACK       &om OM_STRAIGHT  &trans  &mkp LCLK       &llck 3         &trans
+&trans       &bt BT_SEL 0      &bt BT_SEL 1    &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4                                 &out OUT_TOG    &out OUT_USB        &out OUT_BLE   &studio_unlock    &sys_reset   &bootloader
+&om OM_FAST  &kp C_AC_REFRESH  &msc SCRL_LEFT  &kp BSPC      &kp SPACE     &msc SCRL_RIGHT                              &msc SCRL_UP    &mkp LCLK           &om OM_FWD     &mkp RCLK         &om OM_FAST  &trans
+&om OM_SLOW  &kp LALT          &kp LCTRL       &kp LSHFT     &mkp LCLK     &mkp RCLK        &trans           &trans     &msc SCRL_DOWN  &om OM_STEER_L      &om OM_BACK    &om OM_STEER_R    &om OM_SLOW  &trans
+&trans       &kp LGUI          &kp LC(V)       &kp LC(A)     &kp LC(C)     &kp LC(X)        &trans           &trans     &kp LC(Z)       &selw SW_WORD_BACK  &selw SW_WORD  &selw SW_LINE_UP  &trans       &bt BT_CLR_ALL
+                                               &trans        &trans        &kp K_BACK       &om OM_STRAIGHT  &mkp LCLK  &llck 3         &trans              &trans
             >;
 
             sensor-bindings =
@@ -460,11 +492,11 @@
 
         func_layer {
             bindings = <
-                &trans  &trans  &trans   &trans   &trans   &trans                          &trans  &trans   &trans  &trans  &trans  &trans
-                &trans  &kp F1  &kp F2   &kp F3   &kp F4   &trans                          &trans  &trans   &trans  &trans  &trans  &trans
-                &trans  &kp F5  &kp F6   &kp F7   &kp F8   &kp LS(F9)  &trans      &trans  &trans  &trans   &trans  &trans  &trans  &trans
-                &trans  &kp F9  &kp F10  &kp F11  &kp F12  &trans      &kp LA(F4)  &trans  &trans  &trans   &trans  &trans  &trans  &trans
-                         &trans   &trans   &trans      &trans      &trans  &trans  &llck 4  &trans
+&trans  &trans  &trans   &trans   &trans   &trans                      &trans   &trans  &trans  &trans  &trans  &trans
+&trans  &kp F1  &kp F2   &kp F3   &kp F4   &kp LA(F4)                  &trans   &trans  &trans  &trans  &trans  &trans
+&trans  &kp F5  &kp F6   &kp F7   &kp F8   &kp LS(F9)  &trans  &trans  &trans   &trans  &trans  &trans  &trans  &trans
+&trans  &kp F9  &kp F10  &kp F11  &kp F12  &trans      &trans  &trans  &trans   &trans  &trans  &trans  &trans  &trans
+                         &trans   &trans   &trans      &trans  &trans  &llck 4  &trans  &trans
             >;
 
             label = "Func Layer";
@@ -472,11 +504,11 @@
 
         numpad_layer {
             bindings = <
-                &trans  &trans     &trans        &trans        &trans        &trans                       &trans  &trans   &trans     &trans            &trans         &trans
-                &trans  &kp SLASH  &kp N7        &kp NUMBER_8  &kp NUMBER_9  &kp ASTRK                    &trans  &trans   &trans     &trans            &trans         &trans
-                &trans  &kp MINUS  &kp NUMBER_4  &kp NUMBER_5  &kp NUMBER_6  &kp PLUS     &trans  &trans  &trans  &trans   &kp LS(E)  &kp LEFT_CONTROL  &kp RIGHT_ALT  &trans
-                &trans  &kp LS(X)  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp PERCENT  &trans  &trans  &trans  &trans   &kp COMMA  &kp PERIOD        &kp RIGHT_GUI  &trans
-                                                &trans        &trans        &kp N0       &trans  &trans  &num_word 5  &llck 5  &trans
+&trans  &trans     &trans        &trans        &trans        &trans                       &trans   &trans  &trans     &trans            &trans         &trans
+&trans  &kp SLASH  &kp N7        &kp NUMBER_8  &kp NUMBER_9  &kp ASTRK                    &trans   &trans  &trans     &trans            &trans         &trans
+&trans  &kp MINUS  &kp NUMBER_4  &kp NUMBER_5  &kp NUMBER_6  &kp PLUS     &trans  &trans  &trans   &trans  &kp LS(E)  &kp LEFT_CONTROL  &kp RIGHT_ALT  &trans
+&trans  &kp LS(X)  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp PERCENT  &trans  &trans  &trans   &trans  &kp COMMA  &kp PERIOD        &kp RIGHT_GUI  &trans
+                                 &trans        &trans        &kp N0       &trans  &trans  &llck 5  &trans  &trans
             >;
 
             label = "Numpad Layer";
@@ -484,11 +516,11 @@
 
         games_layer {
             bindings = <
-                &kp ESC    &kp N1  &kp N2  &kp N3        &kp N4        &kp N5                            &kp N6  &kp N7  &kp N8     &kp N9   &kp N0    &kp BACKSPACE
-                &kp TAB    &kp Q   &kp W   &kp E         &kp R         &kp T                             &kp Y   &kp U   &kp I      &kp O    &kp P     &kp MINUS
-                &kp LSHFT  &kp A   &kp S   &kp D         &kp F         &kp G         &none      &trans   &kp H   &kp J   &kp K      &kp L    &kp SEMI  &kp APOS
-                &kp LCTRL  &kp Z   &kp X   &kp C         &kp V         &kp B         &none      &llck 6  &kp N   &kp M   &kp COMMA  &kp DOT  &kp FSLH  &kp ENTER
-                                        &kp LEFT_GUI  &kp LEFT_ALT  &kp LEFT_ALT  &kp SPACE  &trans   &trans  &trans  &trans
+&kp ESC    &kp N1  &kp N2  &kp N3        &kp N4        &kp N5                            &kp N6   &kp N7  &kp N8     &kp N9   &kp N0    &kp BACKSPACE
+&kp TAB    &kp Q   &kp W   &kp E         &kp R         &kp T                             &kp Y    &kp U   &kp I      &kp O    &kp P     &kp MINUS
+&kp LSHFT  &kp A   &kp S   &kp D         &kp F         &kp G         &none      &trans   &kp H    &kp J   &kp K      &kp L    &kp SEMI  &kp APOS
+&kp LCTRL  &kp Z   &kp X   &kp C         &kp V         &kp B         &none      &llck 6  &kp N    &kp M   &kp COMMA  &kp DOT  &kp FSLH  &kp ENTER
+                           &kp LEFT_GUI  &kp LEFT_ALT  &kp LEFT_ALT  &kp SPACE  &trans   &llck 8  &trans  &trans
             >;
 
             label = "Gaymes Layer";
@@ -496,23 +528,32 @@
 
         work_layer {
             bindings = <
-                &trans  &trans    &trans   &trans      &trans      &trans                  &trans  &trans  &trans  &trans  &trans  &trans
-                &trans  &trans    &trans   &trans      &trans      &trans                  &trans  &trans  &trans  &trans  &trans  &trans
-                &trans  &cbe_dvr  &cbe_ck  &cbe_lower  &cbe_upper  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-                &trans  &trans    &trans   &trans      &trans      &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-                                        &trans      &trans      &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans    &trans     &trans      &trans      &trans                  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans    &cbeadmin  &cbe_root   &admin      &trans                  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &cbe_dvr  &cbe_ck    &cbe_lower  &cbe_upper  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans    &trans     &trans      &trans      &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                             &trans      &trans      &trans  &trans  &trans  &trans  &trans  &trans
             >;
 
             label = "Work Layer";
         };
-    };
 
+        game_arrow_layer {
+            label = "Games + Arrows";
+            bindings = <
+&kp ESC    &kp N1  &kp N2  &kp N3        &kp N4        &kp N5                            &kp N6   &kp N7    &kp N8     &kp N9     &kp N0    &kp BACKSPACE
+&kp TAB    &kp Q   &kp W   &kp E         &kp R         &kp T                             &kp Y    &kp U     &kp UP     &kp O      &kp P     &kp MINUS
+&kp LSHFT  &kp A   &kp S   &kp D         &kp F         &kp G         &none      &trans   &kp H    &kp LEFT  &kp DOWN   &kp RIGHT  &kp SEMI  &kp APOS
+&kp LCTRL  &kp Z   &kp X   &kp C         &kp V         &kp B         &none      &llck 6  &kp N    &kp M     &kp COMMA  &kp DOT    &kp FSLH  &kp ENTER
+                           &kp LEFT_GUI  &kp LEFT_ALT  &kp LEFT_ALT  &kp SPACE  &trans   &llck 8  &trans    &trans
+            >;
+        };
+    };
 };
 
 // Num-word (urob's zmk-auto-layer): numpad stays on while typing numbers,
 // then turns itself off on any other key. Default list plus the E and X
 // keys from the Numpad layer (for 1E5, 2X4). Digits (and % = Shift+5)
 // always continue via ignore-numbers.
-&num_word {
-    continue-list = <BACKSPACE DELETE DOT COMMA PLUS MINUS STAR FSLH EQUAL LS(E) LS(X)>;
-};
+
+&num_word { continue-list = <BACKSPACE DELETE DOT COMMA PLUS MINUS STAR FSLH EQUAL LS(E) LS(X)>; };
