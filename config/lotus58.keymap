@@ -15,6 +15,9 @@
 
 // Select Word actions (custom behavior in src/behaviors/behavior_select_word.c)
 
+#define SC_ON 0   // Sentence Case on
+#define SC_OFF 1  // Sentence Case off
+
 #define SW_WORD 0       // select word forward, press again to extend
 #define SW_WORD_BACK 1  // select word backward, press again to extend
 #define SW_LINE 2       // select line, press again to extend down
@@ -62,7 +65,7 @@
         funcy {
             bindings = <&sl 4>;
             key-positions = <28 29>;
-            layers = <0 6>;
+            layers = <0 6 8>;
         };
 
         caps_word {
@@ -70,9 +73,64 @@
             key-positions = <41 48>;
             layers = <0>;
         };
+
+        // C + P: Work layer for one key (replaces the old Sticky Work key).
+        work {
+            bindings = <&sl 7>;
+            key-positions = <16 17>;
+            layers = <0>;
+        };
+
+        // J + K: backslash (getreuer).
+        backslash {
+            bindings = <&kp BSLH>;
+            key-positions = <40 41>;
+            layers = <0>;
+        };
+
+        // G + W: Num-word.
+        numword {
+            bindings = <&num_word 5>;
+            key-positions = <42 43>;
+            layers = <0>;
+        };
     };
 
     behaviors {
+        // Super Leader on the comma key (custom behavior in
+        // src/behaviors/behavior_super_leader.c). Tap comma, then a code.
+        // Anything else (", " or a 1 s pause) just types the comma.
+        // Holding Shift skips it, so Shift+comma is still "!".
+        leader: leader {
+            compatible = "zmk,behavior-super-leader";
+            #binding-cells = <0>;
+            bindings = <&kp COMMA>, <&shift_comma_excl>;
+            timeout-ms = <1000>;
+
+            task_view { sequence = <DOT>; bindings = <&kp LG(TAB)>; };
+            paste { sequence = <P>; bindings = <&kp LC(V)>; };
+            copy { sequence = <Y>; bindings = <&kp LC(C)>; };
+            sel_all_paste { sequence = <A P>; bindings = <&sel_all_paste>; };
+            sel_all_copy { sequence = <A Y>; bindings = <&sel_all_copy>; };
+            sentence_on { sequence = <S Y>; bindings = <&sentence SC_ON>; };
+            sentence_off { sequence = <S N>; bindings = <&sentence SC_OFF>; };
+            left_arrow { sequence = <C L A>; bindings = <&alt_code_left>; };
+            right_arrow { sequence = <C R A>; bindings = <&alt_code_right>; };
+        };
+
+        // Sentence Case on/off (custom behavior in src/behaviors/behavior_sentence_case.c).
+        sentence: sentence {
+            compatible = "zmk,behavior-sentence-case";
+            #binding-cells = <1>;
+        };
+
+        // One key that flips between BT profiles 0 and 1 (home and work PC).
+        bt_flip: bt_flip {
+            compatible = "zmk,behavior-bt-flip";
+            #binding-cells = <0>;
+            profiles = <0 1>;
+        };
+
         magic: magic {
             compatible = "zmk,behavior-adaptive-key";
             #binding-cells = <0>;
@@ -352,6 +410,32 @@
     };
 
     macros {
+        sel_all_paste: sel_all_paste {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LC(A) &kp LC(V)>;
+        };
+
+        sel_all_copy: sel_all_copy {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LC(A) &kp LC(C)>;
+        };
+
+        // Windows Alt codes: hold Alt, type the number on the keypad.
+        // Alt+27 = left arrow, Alt+26 = right arrow.
+        alt_code_left: alt_code_left {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_press &kp LALT>, <&macro_tap &kp KP_N2 &kp KP_N7>, <&macro_release &kp LALT>;
+        };
+
+        alt_code_right: alt_code_right {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_press &kp LALT>, <&macro_tap &kp KP_N2 &kp KP_N6>, <&macro_release &kp LALT>;
+        };
+
         // Search the selected text in a new browser tab (getreuer's SRCHSEL):
         // copy, new tab, wait for it to open, paste, Enter.
 
@@ -440,7 +524,7 @@
 &kp GRAVE     &selw SW_LINE  &kp LC(V)  &kp LC(A)     &kp LC(C)     &mkp MB1                               &kp N6          &kp N7        &kp N8             &kp N9               &kp N0                  &kp EQUAL
 &kp TAB       &kp V          &kp M      &kp L         &kp C         &kp P                                  &kp B           &magic        &kp U              &kp O                &kp Q                   &shift_fwsl_bksl
 &bckspc_del   &hml LALT S    &hmll 2 T  &hml LSHFT R  &hmll 1 D     &kp Y     &trans     &kp C_MUTE        &kp F           &hmlr 5 N     &hmr RSHFT E       &hmlr 2 A            &hmr RIGHT_ALT I        &kp MINUS
-&hmll 3 SEMI  &hml LGUI X    &kp K      &kp J         &hml LCTRL G  &kp W     &trans     &llck 6           &kp Z           &hmr RCTRL H  &shift_comma_excl  &shift_dot_question  &hmr RGUI SINGLE_QUOTE  &kp RET
+&hmll 3 SEMI  &hml LGUI X    &kp K      &kp J         &hml LCTRL G  &kp W     &bt_flip   &llck 6           &kp Z           &hmr RCTRL H  &leader            &shift_dot_question  &hmr RGUI SINGLE_QUOTE  &kp RET
                                         &kp LGUI      &kp LEFT_ALT  &kp ESC   &kp SPACE  &repeat_or_magic  &kp UNDERSCORE  &trans        &kp LEFT_GUI
             >;
 
@@ -455,7 +539,7 @@
 &trans  &trans            &trans       &trans          &trans           &trans                               &trans       &trans              &trans         &trans     &trans          &trans
 &trans  &kp C_AC_REFRESH  &kp LC(V)    &kp LC(C)       &kp LC(PAGE_UP)  &kp LC(PAGE_DOWN)                    &kp PAGE_UP  &kp HOME            &kp UP         &kp END    &search_sel     &trans
 &trans  &kp LEFT_ALT      &kp LCTRL    &kp LEFT_SHIFT  &trans           &kp LC(X)          &trans    &trans  &kp PG_DN    &kp LEFT            &kp DOWN       &kp RIGHT  &kp DEL         &trans
-&trans  &kp LEFT_GUI      &kp PAGE_UP  &kp PAGE_DOWN   &trans           &trans             &trans    &trans  &kp LC(Z)    &selw SW_WORD_BACK  &selw SW_WORD  &kp LC(A)  &kp C_AC_PROPS  &kp C_AC_DESKTOP_SHOW_ALL_APPLICATIONS
+&trans  &kp LEFT_GUI      &kp PAGE_UP  &kp PAGE_DOWN   &trans           &trans             &trans    &trans  &kp LC(Z)    &selw SW_WORD_BACK  &selw SW_WORD  &kp LC(A)  &kp LGUI        &kp C_AC_DESKTOP_SHOW_ALL_APPLICATIONS
                                        &trans          &kp ESC          &kp LS(TAB)        &swapper  &trans  &llck 1      &trans              &trans
             >;
 

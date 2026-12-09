@@ -137,6 +137,16 @@ static char classify(uint32_t keycode, uint8_t mods) {
     return '\0';
 }
 
+/* Turned on and off with the &sentence_case behavior (e.g. leader codes). */
+static bool sc_enabled = true;
+
+void sentence_case_set_enabled(bool on) {
+    sc_enabled = on;
+    clear_all();
+}
+
+bool sentence_case_is_enabled(void) { return sc_enabled; }
+
 static bool on_ignored_layer(void) {
     for (int i = 0; i < ARRAY_SIZE(ignored_layers); i++) {
         if (zmk_keymap_layer_active(ignored_layers[i])) {
@@ -151,7 +161,7 @@ static int sentence_case_listener(const zmk_event_t *eh) {
     if (ev == NULL || !ev->state) {
         return ZMK_EV_EVENT_BUBBLE;
     }
-    if (on_ignored_layer()) {
+    if (!sc_enabled || on_ignored_layer()) {
         return ZMK_EV_EVENT_BUBBLE;
     }
     if (is_mod(ev->usage_page, ev->keycode)) {

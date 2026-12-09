@@ -27,3 +27,15 @@ DT_COMPAT_ZMK_BEHAVIOR_BT_FLIP := zmk,behavior-bt-flip
 config ZMK_BEHAVIOR_BT_FLIP
     bool
     default $(dt_compat_enabled,$(DT_COMPAT_ZMK_BEHAVIOR_BT_FLIP))
+
+DT_COMPAT_ZMK_BEHAVIOR_SUPER_LEADER := zmk,behavior-super-leader
+
+config ZMK_BEHAVIOR_SUPER_LEADER
+    bool
+    default $(dt_compat_enabled,$(DT_COMPAT_ZMK_BEHAVIOR_SUPER_LEADER))
+
+DT_COMPAT_ZMK_BEHAVIOR_SENTENCE_CASE := zmk,behavior-sentence-case
+
+config ZMK_BEHAVIOR_SENTENCE_CASE
+    bool
+    default $(dt_compat_enabled,$(DT_COMPAT_ZMK_BEHAVIOR_SENTENCE_CASE))
