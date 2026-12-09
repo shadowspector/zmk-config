@@ -1,0 +1,28 @@
+description: |
+  Super Leader (after getreuer). Tap the key, then type a code to run its
+  binding. No match or timeout types the first binding, then what you typed.
+  With a modifier held, the key acts as the second binding instead.
+
+compatible: "zmk,behavior-super-leader"
+
+include: zero_param.yaml
+
+properties:
+  bindings:
+    type: phandle-array
+    required: true
+    description: <plain binding>, <binding used when a modifier is held>
+  timeout-ms:
+    type: int
+    default: 1000
+
+child-binding:
+  description: One leader code
+  properties:
+    sequence:
+      type: array
+      required: true
+      description: Keycodes to type after the leader, e.g. <C L A>
+    bindings:
+      type: phandle-array
+      required: true

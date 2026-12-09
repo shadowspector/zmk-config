@@ -1,0 +1,5 @@
+description: Turn Sentence Case on (0), off (1) or toggle it (2)
+
+compatible: "zmk,behavior-sentence-case"
+
+include: one_param.yaml
