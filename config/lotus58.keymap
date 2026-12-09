@@ -42,11 +42,11 @@
 
 / {
     // Sentence Case: capitalize the first letter after ". " "? " or "! "
-    // (custom feature in src/sentence_case.c). Off on the Games layer (6).
+    // (custom feature in src/sentence_case.c). Off on both Games layers (6, 8).
 
     sentence_case {
         compatible = "zmk,sentence-case";
-        ignored-layers = <6>;
+        ignored-layers = <6 8>;
     };
 
     // Sends Orbital Mouse movement to the computer as mouse movement.
@@ -508,7 +508,7 @@
 &trans  &kp SLASH  &kp N7        &kp NUMBER_8  &kp NUMBER_9  &kp ASTRK                    &trans   &trans  &trans     &trans            &trans         &trans
 &trans  &kp MINUS  &kp NUMBER_4  &kp NUMBER_5  &kp NUMBER_6  &kp PLUS     &trans  &trans  &trans   &trans  &kp LS(E)  &kp LEFT_CONTROL  &kp RIGHT_ALT  &trans
 &trans  &kp LS(X)  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp PERCENT  &trans  &trans  &trans   &trans  &kp COMMA  &kp PERIOD        &kp RIGHT_GUI  &trans
-                                 &trans        &trans        &kp N0       &trans  &trans  &llck 5  &trans  &trans
+                                 &trans        &trans        &kp N0       &trans  &num_word 5  &llck 5  &trans  &trans
             >;
 
             label = "Numpad Layer";
